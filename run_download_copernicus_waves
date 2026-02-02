@@ -1,0 +1,29 @@
+#!/bin/bash
+##ENVIRONMENT SETTINGS; CHANGE WITH CAUTION
+
+##NECESSARY JOB SPECIFICATIONS
+#SBATCH --job-name=download_copernicus_waves        #Set the job name to "JobExample1"
+#SBATCH -C cpu
+#SBATCH --qos=regular 
+#SBATCH --time=1-12:00:00          
+#SBATCH --nodes=1
+#SBATCH --ntasks=128
+#SBATCH --ntasks-per-node=128
+#SBATCH --account=m4572
+#SBATCH --output=download_copernicus_waves_0001.%j.out         #Send stdout/err to "Example1Out.[jobID]"
+
+WORK_DIR=/global/homes/b/bundzis/Projects/Beaufort_ROMS_2020_dvd_myroms_ice/Scripts
+cd $WORK_DIR
+
+module purge
+module load conda
+conda activate xroms
+
+echo "🔄 Starting Copernicus download batch job..."
+
+# --- FIRST RUN: 2019–2020 ---
+echo "🚀 Starting download for 2019-2024..."
+python download_copernicus_waves.py
+
+echo "✅ All downloads completed."
+

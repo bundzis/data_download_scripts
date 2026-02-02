@@ -1,0 +1,37 @@
+#!/bin/bash
+##ENVIRONMENT SETTINGS; CHANGE WITH CAUTION
+
+##NECESSARY JOB SPECIFICATIONS
+#SBATCH --job-name=download_HYCOM_u        #Set the job name to "JobExample1"
+#SBATCH -C cpu
+#SBATCH --qos=regular 
+#SBATCH --time=2-00:00:00          
+#SBATCH --nodes=1
+#SBATCH --ntasks=128
+#SBATCH --ntasks-per-node=128
+#SBATCH --account=m4572
+#SBATCH --output=download_HYCOM_u_0001.%j.out         #Send stdout/err to "Example1Out.[jobID]"
+
+WORK_DIR=/global/homes/b/bundzis/Projects/Beaufort_ROMS_2020_dvd_myroms_ice/Scripts
+cd $WORK_DIR
+
+module purge
+module load conda
+conda activate xroms
+
+echo "🔄 Starting HYCOM download batch job..."
+
+# --- FIRST RUN: 2019–2020 ---
+echo "🚀 Starting download for 2019-2020..."
+python download_HYCOM_bryclm_data_parallel_u.py 2019 2020
+
+# --- SECOND RUN: 2021–2022 ---
+echo "🚀 Starting download for 2021-2022..."
+python download_HYCOM_bryclm_data_parallel_u.py 2021 2022
+
+# --- THIRD RUN: 2023–2024 ---
+echo "🚀 Starting download for 2023-2024..."
+python download_HYCOM_bryclm_data_parallel_u.py 2023 2024
+
+echo "✅ All downloads completed."
+
